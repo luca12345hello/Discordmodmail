@@ -1,0 +1,9 @@
+services:
+  - type: worker
+    name: modmail-bot
+    runtime: python
+    buildCommand: pip install --upgrade pip && pip install -r modmail/requirements.txt
+    startCommand: python modmail/bot.py
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
